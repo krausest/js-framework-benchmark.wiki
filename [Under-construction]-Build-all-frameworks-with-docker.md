@@ -15,17 +15,19 @@ Building locally is still supported and might be preferred for benchmark impleme
 
 ## Instructions
 
-Install dependencies
+Install dependencies on host machine
 ``npm install``
 
-Install webdriver-ts and webdriver-ts-results dependencies. Both will be executed on your host machine.
+Install webdriver-ts and webdriver-ts-results dependencies on host. Both will be executed on your host machine.
 ```npm run install-local```
 
-Make sure docker is running. Prepare a docker volume:
+Make sure docker is running. The following command must not return an error:
+```docker ps```
+ Prepare a docker volume:
 ```docker volume create js-framework-benchmark``` 
 
 Build the docker image [maybe one day pull image from registry]
-```npm run docker-build```
+```npm run docker-build-image```
 
 Start the docker container
 ```npm run docker-start```
