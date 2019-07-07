@@ -1,5 +1,11 @@
 # Build all frameworks with docker
 
+Building and serving the frameworks with docker allows us have a build process that works for everyone. Building all those frameworks isn't that easy. Some frameworks can't cope with the most recent node.js version, need a special java or a rust version.
+The docker build takes care of that without clobbering your machine with the prerequisites for building.
+The docker build runs on linux, OSX and Windows 10 with Hyper-V.
+
+Although the test driver can run headless (or even with an x11 server) we run the test driver from the local machine such that the "normal" browser speed is measured.
+
 ## Architectural overview
 ![Docker](https://user-images.githubusercontent.com/3374055/57181735-aa6e8e80-6e97-11e9-8349-73deaa97069d.png)
 
