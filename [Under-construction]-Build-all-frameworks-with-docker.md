@@ -40,6 +40,9 @@ Start the docker container (it'll automatically create a docker volume named js-
 Build all frameworks with docker
 ```npm run docker-build-frameworks```
 
+Build the test driver in the docker container (used for rebuilding and headless verification of an implementation):
+```npm run docker-install-webdriver```
+
 Rebuild a framework in docker and run some smoke tests. It first syncs the source code, then deletes and reinstalls the node modules, builds the framework, runs all benchmarks with a small iteration count and checks whether the keyed categorization is correct with a headless chrome. Very recommended before submitting a PR:
 ```npm run docker-rebuild non-keyed/surplus```
 
