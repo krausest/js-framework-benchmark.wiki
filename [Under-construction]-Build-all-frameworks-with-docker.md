@@ -29,13 +29,12 @@ Install webdriver-ts and webdriver-ts-results dependencies on host. Both will be
 
 Make sure docker is running. The following command must not return an error:
 ```docker ps```
- Prepare a docker volume:
-```docker volume create js-framework-benchmark``` 
+
 
 Build the docker image [maybe one day pull image from registry]
 ```npm run docker-build-image```
 
-Start the docker container
+Start the docker container (it'll automatically create a docker volume named js-framework-benchmark)
 ```npm run docker-start```
 
 Build all frameworks with docker
