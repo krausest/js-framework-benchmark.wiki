@@ -51,7 +51,9 @@ Run the benchmark from the local machine:
 or if you want to control which frameworks
 ```cd webdriver-ts```
 run whatever framework you want
-```npm run bench -- --framework vanillajs-keyed --benchmark 01_ --count 3```
+```npm run bench keyed/vanillajs```
+or use more options
+```npm run bench -- keyed/vanillajs --benchmark 01_ --count 3```
 and update the result table
 ```npm run results```
 
