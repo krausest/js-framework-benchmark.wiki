@@ -21,45 +21,66 @@ Building locally is still supported and might be preferred for benchmark impleme
 
 ## Instructions
 
-Install dependencies on host machine
+### Building all implementations
+
+1. Install dependencies on host machine
 ``npm install``
 
-Install webdriver-ts and webdriver-ts-results dependencies on host. Both will be executed on your host machine.
+2. Install webdriver-ts and webdriver-ts-results dependencies on host. Both will be executed on your host machine.
 ```npm run install-local```
 
-Make sure docker is running. The following command must not return an error:
+3. Make sure docker is running. The following command must not return an error:
 ```docker ps```
 
 
-Build the docker image [maybe one day pull image from registry]
+4. Build the docker image [maybe one day pull image from registry]
 ```npm run docker-build-image```
 
-Start the docker container (it'll automatically create a docker volume named js-framework-benchmark)
+5. Start the docker container (it'll automatically create a docker volume named js-framework-benchmark)
 ```npm run docker-start```
 
-Build all frameworks with docker
+6. Build all frameworks with docker
 ```npm run docker-build-frameworks```
 
-Build the test driver in the docker container (used for rebuilding and headless verification of an implementation):
-```npm run docker-install-webdriver```
+7. Create the list of all available implementations
+```docker-create-index```
 
-Rebuild a framework in docker and run some smoke tests. It first syncs the source code, then deletes and reinstalls the node modules, builds the framework, runs all benchmarks with a small iteration count and checks whether the keyed categorization is correct with a headless chrome. Very recommended before submitting a PR:
-```npm run docker-rebuild non-keyed/surplus```
+Tips:
+* If building all implementations fails you can fix the build for that implementation and restart builiding from that implementation with `npm run docker-build-frameworks -- --restartWith non-keyed/pux`
 
-Run the benchmark from the local machine:
+### Running from the local machine
+
+1. Make sure that the docker container runs and check that the http-server is up. Opening [http://localhost:8080/index.html](http://localhost:8080/index.html) must now show the index page for all implementations.
+
+2. Run the benchmark from the local machine:
 ```npm run bench```
-or if you want to control which frameworks
-```cd webdriver-ts```
-run whatever framework you want
-```npm run bench keyed/vanillajs```
-or use more options
-```npm run bench -- keyed/vanillajs --benchmark 01_ --count 3```
-and update the result table
+
+3. Create the results file from the local machine:
 ```npm run results```
 
-Here's a picture of the setup:
+4. The results file can now be opened
+Linux: ```google-chrome webdriver-ts-results/table.html```
 
-**Get rid of it again**
+Tips:
+* run a single framework framework you want
+```npm run bench keyed/vanillajs```
+* or use more options
+```npm run bench -- keyed/vanillajs --benchmark 01_ --count 3```
+* Remember to update the results file after running a benchmark
+```npm run results```
+
+### Updating / Rebuilding a single implementation
+
+1. Prepare the docker image and build the test driver in the docker container (used for rebuilding and headless verification of an implementation). You need to do this only once of course.
+```npm run docker-install-webdriver```
+
+2. Edit the implementation's file as you like on your local machine
+
+3. Rebuild the framework within the docker container
+* The easiest way is to call `npm run docker-rebuild [keyed|non-keyed]/[framework]`. This will delete the directory in the docker container, sync the source code, invoke npm install and npm run build-prod and perform some checks: It'll run all benchmarks for the implementation with minimal count and run a check whether the keyed categorization is correct. And finally it'll update the index.html for all implementations.
+* If something goes wrong or you're developing an implementation this rebuild might take too long. You can take a shortcut with `npm run docker-rebuild -- --justCopyAndBuild [keyed|non-keyed]/[framework]`. This will **not** delete the directory, just sync the source code (i.e. deletions of source files will not make it to the container this way), **not** call npm install, but call npm run build-prod and perform the checks like above (and create the index.html file).
+
+# Get rid of it again
 Stop the docker container
 ```npm run docker-stop```
 Delete the volume
