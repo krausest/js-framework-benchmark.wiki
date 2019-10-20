@@ -62,7 +62,8 @@ Tips:
 ```npm run results```
 
 4. The results file can now be opened
-Linux: ```google-chrome webdriver-ts-results/table.html```
+* on Linux: `google-chrome webdriver-ts-results/table.html`
+* on Windows: `webdriver-ts-results\table.html`
 
 Tips:
 * run a single framework framework you want
