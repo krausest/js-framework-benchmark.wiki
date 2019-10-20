@@ -86,5 +86,3 @@ Stop the docker container
 ```npm run docker-stop```
 Delete the volume
 ```docker volume rm js-framework-benchmark```
-
-[To be continued...]
