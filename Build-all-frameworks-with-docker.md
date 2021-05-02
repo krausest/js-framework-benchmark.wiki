@@ -49,7 +49,10 @@ Building locally is still supported and might be preferred for benchmark impleme
 ```npm run docker-create-index```
 
 Tips:
-* If building all implementations fails you can fix the build for that implementation and restart builiding from that implementation with `npm run docker-build-frameworks -- --restartWith non-keyed/pux`
+* If building all implementations fails you can fix the build for that implementation and restart builiding from that implementation with `npm run docker-build-frameworks non-keyed/san`
+
+* The build installs dependencies with `npm ci`. If you want to use `npm install` use the `docker-build-frameworks-non-ci` script    
+
 
 ### Running from the local machine
 
@@ -78,7 +81,7 @@ Tips:
 1. Edit the implementation's file as you like on your local machine
 
 2. Rebuild the framework within the docker container
-* The easiest way is to call `npm run docker-rebuild [keyed|non-keyed]/[framework]`. This will delete the directory in the docker container, sync the source code, invoke npm install and npm run build-prod and perform some checks: It'll run all benchmarks for the implementation with minimal count and run a check whether the keyed categorization is correct. And finally it'll update the index.html for all implementations.
+* The easiest way is to call `npm run docker-rebuild [keyed|non-keyed]/[framework]`. This will delete the directory in the docker container, sync the source code, invoke `npm install` and `npm run build-prod` and perform some checks: It'll run all benchmarks for the implementation with minimal count and run a check whether the keyed categorization is correct. And finally it'll update the index.html for all implementations. The script `npm run docker-rebuild-ci` works the same way, but uses `npm ci`. 
 * If something goes wrong or you're developing an implementation this rebuild might take too long. You can take a shortcut with `npm run docker-rebuild -- --justCopyAndBuild [keyed|non-keyed]/[framework]`. This will **not** delete the directory, just sync the source code (i.e. deletions of source files will not make it to the container this way), **not** call npm install, but call npm run build-prod and perform the checks like above (and create the index.html file).
 
 # Get rid of it again
