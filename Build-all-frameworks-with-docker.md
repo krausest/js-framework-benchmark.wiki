@@ -42,14 +42,8 @@ Building locally is still supported and might be preferred for benchmark impleme
 6. Build all frameworks with docker
 ```npm run docker-build-frameworks```
 
-7. Prepare the docker image and build the test driver in the docker container (used for rebuilding and headless verification of an implementation). 
-```npm run docker-install-webdriver```
-
-8. Create the list of all available implementations
-```npm run docker-create-index```
-
 Tips:
-* If building all implementations fails you can fix the build for that implementation and restart builiding from that implementation with `npm run docker-build-frameworks non-keyed/san`
+* If building all implementations fails you can fix the build for that implementation and restart building from that implementation with `npm run docker-build-frameworks non-keyed/san`
 
 * The build installs dependencies with `npm ci`. If you want to use `npm install` use the `docker-build-frameworks-non-ci` script    
 
