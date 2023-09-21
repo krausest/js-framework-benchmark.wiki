@@ -1,3 +1,5 @@
+**Update: Docker support has been deprecated.**
+
 # Build all frameworks with docker
 
 Building and serving the frameworks with docker allows us have a build process that works for everyone. Building all those frameworks isn't that easy. Some frameworks can't cope with the most recent node.js version, need a special java or a rust version.
