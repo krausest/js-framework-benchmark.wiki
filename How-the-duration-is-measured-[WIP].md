@@ -22,7 +22,7 @@ Duration is measured as the difference between the start of the click event and 
 
 # Unit tests
 
-There are a few unit tests for that logic implemented in computeDuration.test.ts. We'll go through them here. The selection marks the duration we're measuring.
+There are a few unit tests for that logic implemented in computeDuration.test.ts. We'll go through them here. The selection displays the duration we're measuring.
 
 ## Ignore events from other processes
 cample causes a commit event on other processes. We're only processing events of the main browser process, i.e. the events outside the selection are ignored.
