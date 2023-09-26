@@ -32,5 +32,16 @@ cample causes a commit event on other processes. We're only processing events of
 Better react has two commit events. A very small one near the blue line and a second after function call and layout. The second commit is used, since it's the commit after the layout.
 ![Screenshot 2023-09-26 at 8 28 11 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/984a342b-1ed1-4c70-aa9e-9d42e65fba37)
 
+## Use the commit event after the functioncall event
+Select causes no layout event for most frameworks. For arrowjs we want the commit after the function call (below the timer):
+![Screenshot 2023-09-26 at 8 48 56 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/467b13c8-a426-4037-b27d-ea7597c46030)
+
+## Use the commit event after the fireAnimationFrame event
+dojo issues two commit events. The first after a layout event, but then a fireAnimationFrame event causes a second commit, which we take as the end point:
+![Screenshot 2023-09-26 at 9 09 57 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/ffe84e6d-96eb-4781-b38d-7aec74ff8049)
+![Screenshot 2023-09-26 at 9 11 50 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/d779035f-ae7c-4c89-b7bc-266df3adc542)
+
+
+
 # Links
 Trace format: https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview?pli=1#heading=h.yr4qxyxotyw
