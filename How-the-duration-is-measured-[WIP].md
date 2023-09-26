@@ -39,6 +39,7 @@ Select causes no layout event for most frameworks. For arrowjs we want the commi
 ## Use the commit event after the fireAnimationFrame event
 dojo issues two commit events. The first after a layout event, but then a fireAnimationFrame event causes a second commit, which we take as the end point:
 ![Screenshot 2023-09-26 at 9 09 57 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/ffe84e6d-96eb-4781-b38d-7aec74ff8049)
+If we zoom in we see both commits:
 ![Screenshot 2023-09-26 at 9 11 50 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/d779035f-ae7c-4c89-b7bc-266df3adc542)
 
 
