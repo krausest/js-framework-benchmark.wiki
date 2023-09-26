@@ -18,7 +18,7 @@ Can you spot the problem? There are two green bars. A small one after the click 
 Due to some changes prior to chrome 117 there's now a commit event that marks the end of rendering:
 ![Screenshot 2023-09-26 at 8 10 58 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/a15fec9d-e758-44ef-bb57-2ba99451f8e1)
 
-Duration is measured as the difference between the start of the click event and the commit event that follows the last fireAnimationFrame, timerFire, layout or functioncall event. If no commit event is found this way take the last commit event. Only events of the main browser process are processed.
+Duration is measured as the difference between the start of the click event and the first commit event that follows the last fireAnimationFrame, timerFire, layout or functioncall event. If no commit event is found this way take the last commit event. Only events of the main browser process are processed.
 
 # Unit tests
 
@@ -42,6 +42,13 @@ dojo issues two commit events. The first after a layout event, but then a fireAn
 If we zoom in we see both commits:
 ![Screenshot 2023-09-26 at 9 11 50 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/d779035f-ae7c-4c89-b7bc-266df3adc542)
 
+## Ignore timer with no following commit
+blazor-wasm has a timer callback that doesn't cause any rendering. We're using the commit event before that timer.
+![Screenshot 2023-09-26 at 9 19 34 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/c5a967ef-5932-4643-94c6-c17480eeedae)
+
+## Ignore second commit after hit test
+Some frameworks have hit tests and a commit following the hit test. We're ignoring this combination since we're using the first commit after a fireAnimationFrame, timerFire, layout or functioncall.
+![Screenshot 2023-09-26 at 9 22 54 PM](https://github.com/krausest/js-framework-benchmark/assets/3374055/82afd5ac-cd4a-488d-b409-2eb6fb22b4d8)
 
 
 # Links
