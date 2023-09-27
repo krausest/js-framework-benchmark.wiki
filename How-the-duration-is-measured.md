@@ -52,6 +52,6 @@ Some frameworks have hit tests and a commit following the hit test. We're ignori
 
 
 # Links
-Disussions for this WIKI page: https://github.com/krausest/js-framework-benchmark/discussions/1381 
-
-Trace format: https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview?pli=1#heading=h.yr4qxyxotyw
+* Disussions for this WIKI page: https://github.com/krausest/js-framework-benchmark/discussions/1381 
+* Overiew RenderingNG: https://developer.chrome.com/articles/renderingng-architecture/#rendering-pipeline-structure
+* Trace format: https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview?pli=1#heading=h.yr4qxyxotyw
