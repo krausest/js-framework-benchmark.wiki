@@ -24,6 +24,7 @@ Those are the current weights:
 
 Those weights might be readjusted at some point in future.
 
+If you want to take a closer look you can play in an excel file with the weights: [results.xlsx](https://github.com/krausest/js-framework-benchmark/files/12909783/results.xlsx)
 
 
 
