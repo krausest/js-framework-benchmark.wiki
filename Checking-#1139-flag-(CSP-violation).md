@@ -6,5 +6,5 @@ Here's how the check works and can be checked manually:
 * You can disable the CSP check by calling http://localhost:8080/csp/disable
 
 There's also an automatic check that can be invoked
-* In the root directory invoke `node dist/isCSPCompliant.js keyed/voby` to check a single framework or `node dist/isCSPCompliant.js` to check all frameworks
+* In the root directory invoke `npm run checkCSP keyed/voby` to check a single framework or `npm run checkCSP` to check all frameworks
 * The check also verifies that the 1139 issue is correctly specified in the package.json (property js-framework-benchmark.issues) and reports an error otherwise.
