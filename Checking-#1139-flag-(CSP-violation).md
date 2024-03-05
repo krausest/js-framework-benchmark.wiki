@@ -1,4 +1,4 @@
-Implementations that can't be run with a strict content security policy are flagged with #1139.
+Implementations that can't be run with a strict content security policy are flagged with [#1139](https://github.com/krausest/js-framework-benchmark/issues/1139).
 Here's how the check works and can be checked manually:
 * Enable the CSP header by calling http://localhost:8080/csp/enable
 * Open the implementation and check the console. If an implementation doesn't work with a CSP you should see some errors regarding inline-scrips or inline-styles.
